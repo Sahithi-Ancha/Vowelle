@@ -26,11 +26,13 @@ export default function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch(import.meta.env.VITE_API_URL || "http://127.0.0.1:5000api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, role }),
-      });
+      const response = await 
+fetch(`${import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"}/api/register`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ ...form, role }),
+});
+
 
       const data = await response.json();
 
